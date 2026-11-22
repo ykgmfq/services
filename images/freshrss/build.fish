@@ -5,7 +5,7 @@ function abort
 end
 set tag (basename (pwd))
 set uid 800
-set fedora 44
+set fedora 45
 echo "Base Image | $fedora"
 echo "Tag        | $tag"
 echo "User ID    | $uid"
