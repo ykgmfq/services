@@ -10,7 +10,6 @@ echo "Tag    | $tag"
 set config --port 8096
 set --append config --env JELLYFIN_WEB_DIR=/usr/share/webapps/jellyfin-web
 set --append config --env JELLYFIN_FFMPEG=/usr/lib/jellyfin-ffmpeg/ffmpeg
-set --append config --env MALLOC_TRIM_THRESHOLD=131072
 set --append config --cmd /usr/bin/jellyfin
 set ctr (buildah from --pull docker.io/alpine:$alpine)
 and buildah config $config $ctr
