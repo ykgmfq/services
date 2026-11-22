@@ -5,7 +5,6 @@ ContainerName=ollama
 Network=ollama.network
 ReadOnly=true
 Volume=ollama-models:/root/.ollama
-# Environment=OLLAMA_DEBUG=1
 Environment=OLLAMA_ORIGINS=*
 HealthCmd=ollama list || exit 1
 HealthOnFailure=kill

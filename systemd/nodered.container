@@ -7,8 +7,6 @@ Image=localhost/nodered
 ContainerName=nodered
 Environment=TZ=Europe/Berlin
 Network=nodered.network
-#User=110
-#Group=0
 Volume=/srv/containers/home/nodered:/data
 AutoUpdate=local
 ReadOnly=true
