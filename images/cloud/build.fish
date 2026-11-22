@@ -9,7 +9,7 @@ set fedora 45
 echo "Base Image | $fedora"
 echo "Tag        | $tag"
 echo "User ID    | $uid"
-set stage (mktemp -d)
+set stage (mktemp -d -p /var/tmp)
 fish ./src/nextcloud.fish $stage
 or begin
     rm -r $stage
