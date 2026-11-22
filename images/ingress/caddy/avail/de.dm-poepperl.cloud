@@ -1,5 +1,3 @@
-# Mozilla Observatory B+
-# https://observatory.mozilla.org/analyze/cloud.dm-poepperl.de
 cloud.dm-poepperl.de {
   reverse_proxy cloud-pod:80
   import stdheader

@@ -9,14 +9,12 @@ set fedora 45
 echo "Base Image | $fedora"
 echo "Tag        | $tag"
 echo "User ID    | $uid"
-# Resolve and stage the Nextcloud tree (server + pinned apps) on the build host.
 set stage (mktemp -d)
 fish ./src/nextcloud.fish $stage
 or begin
     rm -r $stage
     exit 1
 end
-# Single image: Fedora php-fpm + Caddy + the baked, read-only Nextcloud tree.
 echo Image
 set ctr (buildah from --pull quay.io/fedora/fedora-minimal:$fedora)
 and buildah copy $ctr ./src tmp

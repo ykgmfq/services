@@ -1,6 +1,4 @@
-# Deliberately not stdheader: the editor is embedded from cloud.dm-poepperl.de,
-# which X-Frame-Options sameorigin would forbid, and its workers need blob: URLs
-# that a default-src https: policy rejects.
+# Deliberately not stdheader: the editor is embedded from cloud.dm-poepperl.de, which X-Frame-Options sameorigin would forbid, and its workers need blob: URLs that a default-src https: policy rejects.
 office.dm-poepperl.de {
   reverse_proxy office:80
   import baseheader

@@ -1,10 +1,10 @@
 #!/usr/bin/bash
-# occ upgrade exits 3 when the schema is already current
 set -euo pipefail
 cd /usr/share/nextcloud
 until php occ status >/dev/null 2>&1; do
 	sleep 2
 done
+# occ upgrade exits 3 when the schema is already current
 php occ upgrade || test $? -eq 3
 # Baking only stages an app's code; app:enable is idempotent, so run it unconditionally here.
 xargs -a /usr/local/share/nextcloud-apps.txt -I{} php occ app:enable {}
@@ -12,10 +12,11 @@ xargs -a /usr/local/share/nextcloud-apps.txt -I{} php occ app:enable {}
 php occ config:system:set trusted_domains 3 --value=cloud-pod
 # The push daemon calls Nextcloud from loopback and must be a trusted proxy; setup's self-test needs the running daemon, so only the endpoint is set here.
 php occ config:system:set trusted_proxies 1 --value=127.0.0.1
+# The endpoint is the public URL that clients connect to.
+# The pod itself only uses it in the push self-test, which needs the public name to be reachable from inside the pod.
 php occ config:app:set notify_push base_endpoint --value=https://cloud.dm-poepperl.de/push
-# The editor runs in the browser, so it needs the public host; the two servers
-# reach each other over the shared bridge network instead, which sidesteps the
-# pod's inability to resolve its own public name.
+# Only the browser uses the public host, to load the editor.
+# The two servers reach each other by container name over the shared bridge network.
 php occ config:app:set eurooffice DocumentServerUrl --value=https://office.dm-poepperl.de/
 php occ config:app:set eurooffice DocumentServerInternalUrl --value=http://office/
 php occ config:app:set eurooffice StorageUrl --value=http://cloud-pod/

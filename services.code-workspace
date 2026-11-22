@@ -4,7 +4,7 @@
 			"path": "."
 		},
 		{
-			"path": "/var/mnt"
+			"path": "../.."
 		}
 	],
 	"tasks": {
@@ -51,7 +51,7 @@
 				"command": "systemctl",
 				"args": [
 					"start",
-					"default.target"
+					"prod.target"
 				],
 				"problemMatcher": []
 			},

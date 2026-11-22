@@ -1,7 +1,6 @@
 #!/bin/sh
-# The container uses host networking, so avahi would otherwise announce on every
-# Podman bridge as well as the LAN. Restrict it to the interface that carries the
-# default route, which keeps the config independent of the NIC's name.
+# The container uses host networking, so avahi would otherwise announce on every Podman bridge as well as the LAN.
+# Restrict it to the interface that carries the default route, which keeps the config independent of the NIC's name.
 #
 # The rootfs is read-only, so the adjusted config is written to the /run tmpfs.
 set -e

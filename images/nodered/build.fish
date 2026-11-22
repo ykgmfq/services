@@ -1,7 +1,4 @@
 #!/usr/bin/fish
-# https://regex101.com/r/xvHsoU/1
-# https://flows.nodered.org/node/node-red-contrib-home-assistant-websocket
-# https://flows.nodered.org/node/node-red-contrib-sun-position
 function abort
     buildah rm $argv
     exit 1

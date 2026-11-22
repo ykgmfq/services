@@ -1,5 +1,3 @@
-# Mozilla Observatory C
-# https://observatory.mozilla.org/analyze/reader.dm-poepperl.de
 reader.dm-poepperl.de {
   reverse_proxy freshrss:80
   import baseheader

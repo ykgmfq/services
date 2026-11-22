@@ -1,4 +1,3 @@
-# https://observatory.mozilla.org/analyze/mqtt.dm-poepperl.de
 mqtt.dm-poepperl.de {
   reverse_proxy mosquitto:1884
   import stdheader

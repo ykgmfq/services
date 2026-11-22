@@ -1,5 +1,3 @@
-# Mozilla Observatory C
-# https://observatory.mozilla.org/analyze/audiobookshelf.dm-poepperl.de
 audiobookshelf.dm-poepperl.de {
   reverse_proxy audiobookshelf:80
   import baseheader

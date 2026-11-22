@@ -1,5 +1,3 @@
-# Mozilla Observatory A+
-# https://observatory.mozilla.org/analyze/vault.dm-poepperl.de
 vault.dm-poepperl.de {
   reverse_proxy vault:8087
   import stdheader

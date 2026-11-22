@@ -4,7 +4,6 @@ www.dm-poepperl.de {
 }
 dm-poepperl.de {
   respond 200
-  # Mozilla Obeservatory A+
   import stdheader
   encode
  }
