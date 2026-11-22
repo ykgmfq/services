@@ -17,6 +17,9 @@ Environment=IMAP_ARCHIVE_FOLDER=Archive
 Environment=TODOIST_PROJECT_NAME=Haushalt
 Secret=strato_verwaltung_plain,type=env,target=IMAP_PASSWORD
 Secret=todoist_api_plain,type=env,target=TODOIST_API_TOKEN
+HealthCmd=python -m mail2task.health
+HealthOnFailure=kill
+HealthInterval=30m
 
 [Service]
 Restart=on-failure
