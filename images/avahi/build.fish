@@ -9,6 +9,7 @@ set ctr (buildah from --pull docker.io/library/alpine:$alpine)
 set install (cat install.sh | string collect)
 and buildah run $ctr sh -c $install
 and buildah copy $ctr samba.service /etc/avahi/services
-and buildah config --cmd avahi-daemon $ctr
+and buildah copy $ctr entrypoint.sh /opt/entrypoint.sh
+and buildah config --cmd '["sh", "/opt/entrypoint.sh"]' $ctr
 and buildah commit --rm $ctr $tag
 or abort $ctr
