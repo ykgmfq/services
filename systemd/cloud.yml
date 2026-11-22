@@ -9,7 +9,6 @@ metadata:
     app: cloud-pod
   name: cloud-pod
 spec:
-  automountServiceAccountToken: false
   containers:
     - image: localhost/cloud:latest
       name: app

@@ -10,7 +10,6 @@ metadata:
     app: docs-pod
   name: docs-pod
 spec:
-  automountServiceAccountToken: false
   containers:
     - name: app
       image: localhost/docs:latest
