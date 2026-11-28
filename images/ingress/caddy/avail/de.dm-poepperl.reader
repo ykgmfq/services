@@ -1,5 +1,6 @@
 reader.dm-poepperl.de {
   reverse_proxy freshrss:80
   import baseheader
+  import appcsp
   encode
 }

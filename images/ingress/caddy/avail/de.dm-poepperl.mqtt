@@ -1,4 +1,14 @@
 mqtt.dm-poepperl.de {
-  reverse_proxy mosquitto:1884
   import stdheader
+  # The upstream listener only speaks WebSocket, so plain requests would otherwise fail with a bare 502.
+  @browser {
+    method GET HEAD
+    not header Upgrade *
+  }
+  handle @browser {
+    respond "MQTT over WebSocket only" 426
+  }
+  handle {
+    reverse_proxy mosquitto:1884
+  }
 }

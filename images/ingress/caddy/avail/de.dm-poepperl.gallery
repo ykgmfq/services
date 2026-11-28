@@ -1,5 +1,6 @@
 gallery.dm-poepperl.de {
   reverse_proxy immich-pod:2283
   import baseheader
+  import appcsp
   encode
 }

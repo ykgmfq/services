@@ -1,4 +1,5 @@
 docs.dm-poepperl.de {
   reverse_proxy docs-pod:8000
   import stdheader
+  import appcsp
 }
