@@ -7,6 +7,11 @@ Environment=TZ=Europe/Berlin
 Environment=FORGEJO__server__DOMAIN=git.dm-poepperl.de
 Environment=FORGEJO__server__ROOT_URL=https://git.dm-poepperl.de
 Environment=FORGEJO__server__DISABLE_SSH=true
+Environment=FORGEJO__service__ENABLE_INTERNAL_SIGNIN=false
+Environment=FORGEJO__openid__ENABLE_OPENID_SIGNIN=false
+Environment=FORGEJO__openid__ENABLE_OPENID_SIGNUP=false
+# Only password Basic auth is refused; a token as password still works, which git over HTTPS needs because SSH is disabled
+Environment=FORGEJO__service__ENABLE_BASIC_AUTHENTICATION=false
 Volume=/srv/containers/forgejo:/data
 HealthCmd=wget -q --spider http://localhost:3000/api/healthz || exit 1
 HealthOnFailure=kill
