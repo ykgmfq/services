@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 set -eu
 fedora=$(rpm -E %fedora)
-function f { microdnf --{assumeyes,nodocs,setopt=install_weak_deps=0} $@; }
+function f { dnf --{assumeyes,nodocs,setopt=install_weak_deps=0} $@; }
 echo "Using ID $1 for freshrss user and group."
 echo "This is Fedora $fedora."
 mv /srv/* /srv/FreshRSS
