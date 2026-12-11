@@ -43,6 +43,9 @@ spec:
           value: localhost
         - name: PAPERLESS_DBENGINE
           value: postgresql
+        # The scanner holds the PDF open while it asks for another page, so a shorter delay consumes partial files.
+        - name: PAPERLESS_CONSUMER_STABILITY_DELAY
+          value: "20"
         - name: PAPERLESS_OCR_LANGUAGE
           value: deu+eng
         - name: PAPERLESS_OCR_CLEAN
