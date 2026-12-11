@@ -6,8 +6,7 @@
   "dependencies": {
     "node-red": "~4.1.0",
     "node-red-contrib-home-assistant-websocket": "~0.80.0",
-    "node-red-contrib-sun-position": "~2.1.0",
-    "node-red-contrib-timed-counter": "*",
-    "node-red-contrib-spline-curve": "*"
+    "suncalc": "~2.1.4",
+    "node-red-contrib-timed-counter": "*"
   }
 }
