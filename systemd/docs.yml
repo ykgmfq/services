@@ -22,6 +22,15 @@ spec:
       env:
         - name: PAPERLESS_URL
           value: https://docs.dm-poepperl.de
+        - name: PAPERLESS_APPS
+          value: allauth.socialaccount.providers.openid_connect
+        - name: PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS
+          value: "false"
+        - name: PAPERLESS_SOCIALACCOUNT_PROVIDERS
+          valueFrom:
+            secretKeyRef:
+              name: auth_paperless_client
+              key: providers
         - name: PAPERLESS_TIME_ZONE
           value: Europe/Berlin
         - name: PAPERLESS_ADMIN_USER
