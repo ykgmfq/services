@@ -18,6 +18,11 @@ spec:
             secretKeyRef:
               name: office_jwt
               key: secret
+        - name: OIDC_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: auth_nextcloud_client
+              key: secret
       ports:
         - name: web
           containerPort: 80

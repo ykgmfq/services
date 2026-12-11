@@ -4,3 +4,4 @@ mail
 eurooffice
 previewgenerator
 notify_push
+user_oidc

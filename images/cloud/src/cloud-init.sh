@@ -22,4 +22,12 @@ php occ config:app:set eurooffice DocumentServerInternalUrl --value=http://offic
 php occ config:app:set eurooffice StorageUrl --value=http://cloud-pod/
 php occ config:app:set eurooffice jwt_header --value=AuthorizationJwt
 php occ config:app:set eurooffice jwt_secret --value="$OFFICE_JWT_SECRET" >/dev/null
+# Authelia's public name resolves to ingress on a private address, which Nextcloud refuses to contact unless local servers are allowed.
+php occ config:system:set allow_local_remote_servers --value=true --type=boolean
+# The unhashed login becomes the Nextcloud user id, so existing accounts are matched by name.
+oidc_args=(--clientid=nextcloud "--clientsecret=$OIDC_CLIENT_SECRET")
+oidc_args+=(--discoveryuri=https://auth.dm-poepperl.de/.well-known/openid-configuration)
+oidc_args+=("--scope=openid email profile groups" --unique-uid=0 --mapping-uid=preferred_username)
+oidc_args+=(--mapping-email=email --mapping-display-name=name)
+php occ user_oidc:provider authelia "${oidc_args[@]}" >/dev/null
 php occ maintenance:mode --off
