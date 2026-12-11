@@ -9,6 +9,8 @@ Image=localhost/freshrss
 ContainerName=freshrss
 Network=freshrss.network
 Volume=/srv/containers/freshrss:/srv/FreshRSS/data
+Secret=auth_freshrss_client_plain,type=env,target=OIDC_CLIENT_SECRET
+Secret=auth_freshrss_crypto_plain,type=env,target=OIDC_CLIENT_CRYPTO_KEY
 HealthCmd=curl --fail --silent --show-error localhost/alive || exit 1
 HealthOnFailure=kill
 HealthInterval=5m
