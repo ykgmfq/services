@@ -1,6 +1,7 @@
 theme: auto
 server:
   address: tcp://:9091/
+  asset_path: /config/assets
   # The root filesystem is read-only, and the built-in healthcheck setup writes a file at startup and aborts.
   disable_healthcheck: true
 log:
