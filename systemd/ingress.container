@@ -8,22 +8,23 @@ Image=localhost/ingress
 # No separate [::] ports: duplicate rules make netavark's teardown fail and leave stale DNAT entries
 PublishPort=443:443
 PublishPort=80:80
-Network=cloud.network
-Network=docs.network
-Network=immich.network
+# Authelia's public name resolves to IPv6 only and containers have no IPv6 route, so OIDC clients reach it through this alias
+Network=cloud.network:alias=auth.dm-poepperl.de
+Network=docs.network:alias=auth.dm-poepperl.de
+Network=immich.network:alias=auth.dm-poepperl.de
 Network=vault.network
-Network=freshrss.network
+Network=auth.network
+Network=freshrss.network:alias=auth.dm-poepperl.de
 Network=media.network
-Network=audiobookshelf.network
+Network=audiobookshelf.network:alias=auth.dm-poepperl.de
 Network=mosquitto.network
-Network=forgejo.network
+Network=forgejo.network:alias=auth.dm-poepperl.de
 Network=nodered.network
 Network=office.network
 AutoUpdate=local
 ReadOnly=true
 Tmpfs=/config
 Volume=/srv/containers/ingress:/data
-Secret=nodered_basicauth_plain,type=env,target=NODERED_BASICAUTH
 HealthCmd=curl --fail --silent --show-error localhost || exit 1
 HealthOnFailure=kill
 HealthInterval=5m

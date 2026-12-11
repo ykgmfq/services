@@ -110,6 +110,7 @@
 				"type": "pickString",
 				"description": "Service to restart",
 				"options": [
+					"auth",
 					"audiobookshelf",
 					"avahi",
 					"cloud",

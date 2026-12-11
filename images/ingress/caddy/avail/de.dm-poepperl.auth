@@ -1,0 +1,5 @@
+auth.dm-poepperl.de {
+  reverse_proxy auth:9091
+  import stdheader
+  encode
+}
