@@ -67,6 +67,8 @@ spec:
     - name: redis
       image: docker.io/valkey/valkey:9-alpine
       securityContext:
+        runAsUser: 999
+        runAsGroup: 999
         readOnlyRootFilesystem: true
       volumeMounts:
         - mountPath: /data
@@ -114,6 +116,7 @@ spec:
         path: /srv/containers/ephemeral/immich-modelcache
         type: Directory
     - name: redis-data
-      emptyDir: {}
+      emptyDir:
+        medium: Memory
     - name: db-config
       emptyDir: {}

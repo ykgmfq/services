@@ -116,6 +116,13 @@ spec:
           name: docs-db-pvc
     - name: redis
       image: docker.io/valkey/valkey:9-alpine
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
+        readOnlyRootFilesystem: true
+      volumeMounts:
+        - mountPath: /data
+          name: redis-data
       livenessProbe:
         exec:
           command:
@@ -149,3 +156,6 @@ spec:
       hostPath:
         path: /srv/containers/secrets/pdf_passwords.txt
         type: File
+    - name: redis-data
+      emptyDir:
+        medium: Memory
