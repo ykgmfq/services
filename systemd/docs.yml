@@ -132,6 +132,8 @@ spec:
         periodSeconds: 300
     - name: litellm
       image: localhost/litellm:latest
+      securityContext:
+        readOnlyRootFilesystem: true
       env:
         - name: LITELLM_MASTER_KEY
           value: a
