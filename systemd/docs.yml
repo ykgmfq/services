@@ -100,6 +100,7 @@ spec:
       securityContext:
         runAsGroup: 879
         runAsUser: 879
+        readOnlyRootFilesystem: true
       env:
         - name: POSTGRES_PASSWORD
           value: a

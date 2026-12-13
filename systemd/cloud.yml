@@ -43,6 +43,10 @@ spec:
         periodSeconds: 300
     - image: docker.io/library/postgres:18-alpine
       name: db
+      securityContext:
+        runAsUser: 70
+        runAsGroup: 70
+        readOnlyRootFilesystem: true
       env:
         - name: POSTGRES_PASSWORD
           value: a

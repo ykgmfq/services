@@ -82,6 +82,8 @@ spec:
     - name: db
       image: ghcr.io/immich-app/postgres:17-vectorchord0.5.3
       securityContext:
+        runAsUser: 999
+        runAsGroup: 999
         readOnlyRootFilesystem: true
       env:
         - name: POSTGRES_PASSWORD
