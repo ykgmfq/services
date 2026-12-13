@@ -93,6 +93,7 @@
 				"type": "pickString",
 				"description": "Image to build",
 				"options": [
+					"auth",
 					"avahi",
 					"cloud",
 					"docs",
