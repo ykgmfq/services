@@ -6,6 +6,7 @@ Image=ghcr.io/advplyr/audiobookshelf
 ContainerName=audiobookshelf
 Network=audiobookshelf.network
 UserNS=keep-id:uid=860,gid=860
+ReadOnly=true
 Volume=/var/mnt/media:/media:ro
 Volume=/srv/containers/audiobookshelf:/config
 Volume=/srv/containers/ephemeral/abs-metadata:/metadata
