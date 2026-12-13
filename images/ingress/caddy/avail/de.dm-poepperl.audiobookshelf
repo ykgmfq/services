@@ -1,5 +1,5 @@
 audiobookshelf.dm-poepperl.de {
-  reverse_proxy audiobookshelf:80
+  reverse_proxy audiobookshelf:8080
   import baseheader
   import appcsp
   encode
