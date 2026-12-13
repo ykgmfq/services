@@ -16,11 +16,15 @@
 	php_fastcgi unix//run/php-fpm/cloud.sock {
 		env HTTPS on
 	}
+	# Nextcloud's setup check reads this header from this server directly, bypassing the ingress, which sets its own value for browsers.
+	header Strict-Transport-Security "max-age=63072000"
 	@dav {
 		path /.well-known/carddav
 		path /.well-known/caldav
 	}
 	@forbidden {
+		# Nextcloud serves /.well-known/ URLs such as webfinger itself, so the dotfile rule below must not hide them.
+		not path /.well-known/*
 		# Mirrors docs.nextcloud.com/server/stable/admin_manual/installation/nginx.html#nextcloud-in-the-webroot-of-nginx
 		path /build /build/*
 		path /tests /tests/*
