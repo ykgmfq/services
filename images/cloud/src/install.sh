@@ -13,6 +13,8 @@ cd /tmp
 mv php/fpm.ini /etc/php-fpm.d/cloud.conf
 mv php/php.ini /etc/php.d/99-nextcloud.ini
 mv Caddyfile /etc/caddy/Caddyfile
+mkdir -p /etc/systemd/system/caddy.service.d
+mv caddy-state.conf /etc/systemd/system/caddy.service.d/state.conf
 new_units=$(ls units/)
 mv units/* /etc/systemd/system/
 mv alive.sh cloud-init.sh /usr/local/bin/

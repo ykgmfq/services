@@ -12,6 +12,8 @@ spec:
   containers:
     - image: localhost/cloud:latest
       name: app
+      securityContext:
+        readOnlyRootFilesystem: true
       env:
         - name: OFFICE_JWT_SECRET
           valueFrom:
