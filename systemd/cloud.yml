@@ -64,6 +64,8 @@ spec:
         periodSeconds: 300
     - image: docker.io/nextcloud/aio-imaginary
       name: imaginary
+      securityContext:
+        readOnlyRootFilesystem: true
       livenessProbe:
         exec:
           command:
