@@ -30,4 +30,6 @@ oidc_args+=(--discoveryuri=https://auth.dm-poepperl.de/.well-known/openid-config
 oidc_args+=("--scope=openid email profile groups" --unique-uid=0 --mapping-uid=preferred_username)
 oidc_args+=(--mapping-email=email --mapping-display-name=name)
 php occ user_oidc:provider authelia "${oidc_args[@]}" >/dev/null
+# With a single provider and no other backends allowed, the login page redirects straight to Authelia instead of showing the password form.
+php occ config:app:set user_oidc allow_multiple_user_backends --value=0 --type=integer
 php occ maintenance:mode --off
