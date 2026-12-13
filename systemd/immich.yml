@@ -11,13 +11,20 @@ spec:
   containers:
     - name: app
       image: ghcr.io/immich-app/immich-server:v3
+      securityContext:
+        runAsUser: 870
+        # Primary group of the Nextcloud photo folders, which are not world-readable; podman kube ignores supplementalGroups
+        runAsGroup: 1001
+        readOnlyRootFilesystem: true
       volumeMounts:
         - mountPath: /data
           name: immich-pvc
         - mountPath: /mnt/test
           name: test-pvc
+          readOnly: true
         - mountPath: /mnt/cloud
           name: cloud-pvc
+          readOnly: true
       env:
         - name: TZ
           value: Europe/Berlin
@@ -43,8 +50,13 @@ spec:
         periodSeconds: 300
     - name: ml
       image: ghcr.io/immich-app/immich-machine-learning:v3
-      volumes:
-        - immich-modelcache-pvc:/cache
+      securityContext:
+        runAsUser: 871
+        runAsGroup: 871
+        readOnlyRootFilesystem: true
+      volumeMounts:
+        - mountPath: /cache
+          name: immich-modelcache-pvc
       livenessProbe:
         exec:
           command:
@@ -54,6 +66,11 @@ spec:
         periodSeconds: 300
     - name: redis
       image: docker.io/valkey/valkey:9-alpine
+      securityContext:
+        readOnlyRootFilesystem: true
+      volumeMounts:
+        - mountPath: /data
+          name: redis-data
       livenessProbe:
         exec:
           command:
@@ -62,12 +79,16 @@ spec:
         periodSeconds: 300
     - name: db
       image: ghcr.io/immich-app/postgres:17-vectorchord0.5.3
+      securityContext:
+        readOnlyRootFilesystem: true
       env:
         - name: POSTGRES_PASSWORD
           value: a
       volumeMounts:
         - mountPath: /var/lib/postgresql/data
           name: immich-db-pvc
+        - mountPath: /etc/postgresql
+          name: db-config
       livenessProbe:
         exec:
           command:
@@ -88,7 +109,11 @@ spec:
     - name: cloud-pvc
       hostPath:
         path: /srv/containers/cloud/data/dmp/files/Bilder
-        readOnly: true
     - name: immich-modelcache-pvc
-      persistentVolumeClaim:
-        claimName: immich-modelcache
+      hostPath:
+        path: /srv/containers/ephemeral/immich-modelcache
+        type: Directory
+    - name: redis-data
+      emptyDir: {}
+    - name: db-config
+      emptyDir: {}
